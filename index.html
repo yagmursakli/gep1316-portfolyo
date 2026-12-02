@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeynep Yağmur Saklı | Sosyoloji</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sayfa">
+    <header class="ust">
+      <p class="isim">Zeynep Yağmur Saklı</p>
+      <nav>
+        <a href="#ben">Ben</a>
+        <a href="#calismalar">Çalışmalar</a>
+        <a href="#odevler">Ödevler</a>
+        <a href="#yaz">Bana yaz</a>
+      </nav>
+    </header>
+
+    <section class="giris" id="ben">
+      <img src="saha.svg" alt="Mahalle çizimi">
+      <div>
+        <h1>Sahadan Notlar</h1>
+        <h2 class="alt-baslik">Sosyoloji 4. sınıf · Bahçeşehir Üniversitesi</h2>
+        <p>Merhaba, ben Zeynep Yağmur; Bahçeşehir Üniversitesi Sosyoloji 4. sınıf öğrencisiyim. En çok, insanların gündelik hayatını sahada, onlarla konuşarak anlamaya çalışmayı seviyorum. Toplumsal araştırma yöntemleriyle, özellikle anket ve derinlemesine görüşmeyle ilgileniyorum. Son zamanlarda dijital sosyolojiye de merak saldım, çünkü hayatımızın büyük kısmı artık ekranda geçiyor. Bu dönem Kodlama Okuryazarlığı dersinde araştırmalarımda işime yarayacak küçük araçlar yazmayı öğreniyorum: örneklem büyüklüğünü hesaplayan bir program ve görüşmelerimi kaydettiğim bir defter hazırladım. Bu sayfada bu çalışmaları bir araya getiriyorum.</p>
+      </div>
+    </section>
+
+    <section class="ilgiler">
+      <h2>İlgi alanlarım</h2>
+      <ol>
+        <li>Toplumsal araştırma yöntemleri</li>
+        <li>Anket ve saha çalışmaları</li>
+        <li>Derinlemesine görüşme</li>
+        <li>Dijital sosyoloji</li>
+      </ol>
+    </section>
+
+    <section id="calismalar">
+      <h2>Çalışmalarım</h2>
+      <div class="kartlar">
+        <div class="kart">
+          <span class="etiket">Python · Ödev 3</span>
+          <h4>Anket Örneklem Büyüklüğü Hesaplayıcısı</h4>
+          <p>Cochran formülüyle bir anket için en az kaç kişiye ulaşılması gerektiğini hesaplar.</p>
+          <a href="https://github.com/yagmursakli/gep1316-portfolyo/blob/main/hesaplayici.py">Koda git →</a>
+        </div>
+        <div class="kart">
+          <span class="etiket">Python · Ödev 4</span>
+          <h4>Saha Görüşme Kayıt Defteri</h4>
+          <p>Görüşmeleri katılımcı adı yerine anonim kodla kaydeder, listeler, filtreler ve özetler.</p>
+          <a href="https://github.com/yagmursakli/gep1316-portfolyo/blob/main/kayit_defteri.py">Koda git →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="odevler">
+      <h2>Ders ödevlerim</h2>
+      <table>
+        <tr><th>No</th><th>Ödev</th><th>Ne öğrendim?</th><th>Dosya</th></tr>
+        <tr><td>1</td><td>Algoritma ve Akış Şeması</td><td>Bir işi adım adım tarif etmeyi</td><td>–</td></tr>
+        <tr><td>2</td><td>GitHub İlk Depo</td><td>Depo, README ve commit kavramlarını</td><td><a href="https://github.com/yagmursakli/gep1316-portfolyo/blob/main/README.md">README.md</a></td></tr>
+        <tr><td>3</td><td>Python Hesaplayıcı</td><td>Veri tipleri, tür dönüşümü ve hata avını</td><td><a href="https://github.com/yagmursakli/gep1316-portfolyo/blob/main/hesaplayici.py">hesaplayici.py</a></td></tr>
+        <tr><td>4</td><td>Fonksiyon ve Listeler</td><td>Fonksiyonlar, sözlük listesi ve menü döngüsünü</td><td><a href="https://github.com/yagmursakli/gep1316-portfolyo/blob/main/kayit_defteri.py">kayit_defteri.py</a></td></tr>
+      </table>
+    </section>
+
+    <section id="yaz">
+      <h2>Bana yaz</h2>
+      <form class="form">
+        <label for="ad">Ad Soyad</label>
+        <input type="text" id="ad">
+        <label for="eposta">E-posta</label>
+        <input type="email" id="eposta">
+        <label for="konu">Konu</label>
+        <select id="konu">
+          <option>Araştırma iş birliği</option>
+          <option>Ders çalışmaları</option>
+          <option>Diğer</option>
+        </select>
+        <label for="mesaj">Mesaj</label>
+        <textarea id="mesaj" placeholder="Mesajınızı yazın..."></textarea>
+        <button>Gönder</button>
+      </form>
+    </section>
+
+    <footer>Zeynep Yağmur Saklı · 2026</footer>
+  </div>
+</body>
+</html>

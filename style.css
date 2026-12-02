@@ -1,0 +1,174 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f4efe3;
+  color: #2b2b2b;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+.sayfa {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  gap: 40px;
+}
+
+.ust {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 2px solid #2f5d50;
+}
+
+.isim {
+  margin: 0;
+  font-weight: bold;
+  color: #2f5d50;
+}
+
+nav a {
+  margin-left: 20px;
+  color: #2f5d50;
+  text-decoration: none;
+}
+
+.giris {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.giris img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+h1 {
+  font-size: 44px;
+  margin: 0;
+  color: #2f5d50;
+}
+
+.alt-baslik {
+  font-size: 18px;
+  font-weight: normal;
+  color: #a39b88;
+  margin-top: 4px;
+}
+
+h2 {
+  color: #2f5d50;
+  border-left: 6px solid #d9744a;
+  padding-left: 12px;
+}
+
+.ilgiler ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.ilgiler li {
+  background: #fffaf0;
+  border: 1px dashed #c9bfa6;
+  padding: 14px;
+  text-align: center;
+}
+
+.kartlar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.kart {
+  background: #fffaf0;
+  padding: 20px;
+  border-top: 4px solid #d9744a;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.etiket {
+  font-size: 13px;
+  color: #b0a68f;
+  text-transform: uppercase;
+}
+
+.kart a {
+  color: #d9744a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffaf0;
+}
+
+th {
+  background: #2f5d50;
+  color: #fff;
+  text-align: left;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e0d7c3;
+}
+
+td a {
+  color: #d9744a;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  max-width: 520px;
+}
+
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #c9bfa6;
+  background: #fffaf0;
+  font: inherit;
+}
+
+textarea { min-height: 120px; }
+
+button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #d9744a;
+  color: #fff;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #b0a68f;
+  padding: 24px 0;
+}
+
+@media (max-width: 600px) {
+  .giris {
+    grid-template-columns: 1fr;
+  }
+  .kartlar {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 34px;
+  }
+}
