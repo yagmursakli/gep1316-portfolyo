@@ -18,7 +18,8 @@ body {
 
 .ust {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
+  gap: 20px;
   align-items: center;
   padding: 20px 0;
   border-bottom: 2px solid #2f5d50;
@@ -245,3 +246,105 @@ textarea:focus-visible,
     font-size: 34px;
   }
 }
+
+/* ===== Ödev 6 (a): Karanlık mod ===== */
+.karanlik-dugme {
+  justify-self: start;
+  margin: 0;
+  padding: 6px 14px;
+  background: #2f5d50;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+/* <html> etiketine data-tema="koyu" yazılınca aşağıdaki renkler devreye girer */
+[data-tema="koyu"] body { background: #1c211f; color: #e8e4d8; }
+[data-tema="koyu"] h1,
+[data-tema="koyu"] h2,
+[data-tema="koyu"] .isim,
+[data-tema="koyu"] nav a { color: #9fd3c1; }
+[data-tema="koyu"] .ust { border-bottom-color: #9fd3c1; }
+[data-tema="koyu"] .ilgiler li,
+[data-tema="koyu"] .kart,
+[data-tema="koyu"] table,
+[data-tema="koyu"] input,
+[data-tema="koyu"] select,
+[data-tema="koyu"] textarea { background: #262c29; color: #e8e4d8; border-color: #4a524e; }
+[data-tema="koyu"] th { background: #2f5d50; }
+[data-tema="koyu"] td { border-bottom-color: #3a413d; }
+[data-tema="koyu"] .alt-baslik,
+[data-tema="koyu"] .etiket,
+[data-tema="koyu"] caption,
+[data-tema="koyu"] .not,
+[data-tema="koyu"] .ipucu,
+[data-tema="koyu"] footer { color: #c2bcab; }
+[data-tema="koyu"] .kart a,
+[data-tema="koyu"] td a,
+[data-tema="koyu"] footer a { color: #f0a483; }
+[data-tema="koyu"] button { background: #a8482a; }
+[data-tema="koyu"] .karanlik-dugme { background: #9fd3c1; color: #1c211f; }
+[data-tema="koyu"] a:focus-visible,
+[data-tema="koyu"] button:focus-visible,
+[data-tema="koyu"] input:focus-visible,
+[data-tema="koyu"] select:focus-visible,
+[data-tema="koyu"] textarea:focus-visible,
+[data-tema="koyu"] .tablo-kutu:focus-visible { outline-color: #f0a483; }
+
+/* ===== Ödev 6 (b): Hata özeti kutusu ===== */
+.hata-ozeti {
+  border: 3px solid #a8482a;
+  background: #fffaf0;
+  padding: 14px 18px;
+  max-width: 520px;
+  margin-bottom: 16px;
+}
+.hata-ozeti h3 { margin: 0 0 6px; font-size: 18px; color: #a8482a; }
+.hata-ozeti ul { margin: 0; padding-left: 20px; }
+.hata-ozeti a { color: #a8482a; font-weight: bold; }
+[aria-invalid="true"] { border: 2px solid #a8482a; }
+.basari { color: #2f5d50; font-weight: bold; }
+[data-tema="koyu"] .hata-ozeti { background: #262c29; border-color: #f0a483; }
+[data-tema="koyu"] .hata-ozeti h3,
+[data-tema="koyu"] .hata-ozeti a { color: #f0a483; }
+[data-tema="koyu"] [aria-invalid="true"] { border-color: #f0a483; }
+[data-tema="koyu"] .basari { color: #9fd3c1; }
+
+/* ===== Ödev 6 (c): Saha günü kontrol listesi ===== */
+.kontrol { background: #fffaf0; border: 1px dashed #c9bfa6; padding: 20px 24px; }
+.kontrol h2 { margin-top: 0; }
+.madde-formu { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; max-width: 620px; }
+.madde-formu button { margin: 0; padding: 10px 18px; }
+.madde-uyari { color: #a8482a; min-height: 1.2em; margin: 6px 0; }
+.kontrol-listesi { list-style: none; padding: 0; margin: 0; max-width: 620px; }
+.kontrol-listesi li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e0d7c3; }
+.kontrol-listesi input[type="checkbox"] { width: 20px; height: 20px; margin: 0; }
+.kontrol-listesi li.tamam label { text-decoration: line-through; color: #6b6455; }
+.kontrol-listesi .sil { margin: 0; padding: 4px 12px; background: transparent; color: #a8482a; border: 2px solid #a8482a; font-size: 14px; }
+.kalan { font-weight: bold; color: #2f5d50; margin: 10px 0 0; }
+[data-tema="koyu"] .kontrol { background: #262c29; border-color: #4a524e; }
+[data-tema="koyu"] .madde-uyari,
+[data-tema="koyu"] .kontrol-listesi .sil { color: #f0a483; border-color: #f0a483; background: transparent; }
+[data-tema="koyu"] .kontrol-listesi li { border-bottom-color: #3a413d; }
+[data-tema="koyu"] .kontrol-listesi li.tamam label { color: #c2bcab; }
+[data-tema="koyu"] .kalan { color: #9fd3c1; }
+@media (max-width: 600px) {
+  .madde-formu { grid-template-columns: 1fr; }
+}
+
+/* ===== Ödev 6: Aydınlatma metni, onay ve oturum özeti ===== */
+.aydinlatma { background: #fffaf0; border-left: 5px solid #2f5d50; padding: 12px 18px; max-width: 620px; margin-bottom: 16px; }
+.aydinlatma h3 { margin: 0 0 6px; font-size: 18px; color: #2f5d50; }
+.aydinlatma ul { margin: 0; padding-left: 20px; }
+.onay { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 6px; }
+.onay input { width: 20px; height: 20px; margin: 0; padding: 0; }
+.ozet { max-width: 520px; margin-top: 20px; background: #fffaf0; padding: 14px 18px; border: 1px solid #c9bfa6; }
+.ozet h3 { margin: 0 0 8px; font-size: 18px; }
+.ozet li { margin-bottom: 8px; }
+.ozet .konu { font-weight: bold; color: #2f5d50; }
+#ozet-temizle { background: transparent; color: #a8482a; border: 2px solid #a8482a; padding: 6px 14px; }
+[data-tema="koyu"] .aydinlatma,
+[data-tema="koyu"] .ozet { background: #262c29; border-color: #9fd3c1; }
+[data-tema="koyu"] .aydinlatma h3,
+[data-tema="koyu"] .ozet .konu { color: #9fd3c1; }
+[data-tema="koyu"] #ozet-temizle { color: #f0a483; border-color: #f0a483; background: transparent; }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zeynep Yağmur Saklı | Sosyoloji</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="saha.svg" type="image/svg+xml">
 </head>
 <body>
   <!-- DEĞİŞİKLİK 8: Klavyeyle menüyü atlayıp doğrudan içeriğe geçme bağlantısı -->
@@ -18,6 +19,8 @@
         <a href="#odevler">Ödevler</a>
         <a href="#yaz">Bana yaz</a>
       </nav>
+      <!-- Ödev 6 (a): Karanlık mod düğmesi -->
+      <button type="button" id="karanlik-dugme" class="karanlik-dugme" aria-pressed="false">Karanlık mod</button>
     </header>
 
     <main id="icerik" class="icerik">
@@ -40,6 +43,20 @@
         <li>Derinlemesine görüşme</li>
         <li>Dijital sosyoloji</li>
       </ol>
+    </section>
+
+    <!-- Ödev 6 (c): Kendi seçtiğim etkileşim – saha günü kontrol listesi -->
+    <section class="kontrol" aria-labelledby="kontrol-baslik">
+      <h2 id="kontrol-baslik">Saha günü kontrol listesi</h2>
+      <p>Görüşmeye çıkmadan önce yapılacaklar. İşaretlediğin maddenin üstü çizilir.</p>
+      <form class="madde-formu" id="madde-formu" novalidate>
+        <label for="yeni-madde">Yeni madde</label>
+        <input type="text" id="yeni-madde" maxlength="80" autocomplete="off">
+        <button type="submit">Ekle</button>
+      </form>
+      <p class="madde-uyari" id="madde-uyari" role="status"></p>
+      <ul class="kontrol-listesi" id="kontrol-listesi"></ul>
+      <p class="kalan" id="kalan" aria-live="polite"></p>
     </section>
 
     <section id="calismalar">
@@ -85,28 +102,54 @@
 
     <section id="yaz">
       <h2>Bana yaz</h2>
-      <p class="not">Bu form şimdilik bir iskelettir; mesajlar hiçbir yere gönderilmez.</p>
+      <!-- Ödev 6 güvenlik düzeltmesi: Aydınlatma metni (bilgilendirilmiş onam) -->
+      <section class="aydinlatma" aria-labelledby="aydinlatma-baslik">
+        <h3 id="aydinlatma-baslik">Formu doldurmadan önce</h3>
+        <ul>
+          <li><strong>Ne işlenir?</strong> Yalnızca seçtiğiniz konu ve mesajınız; adınız ve e-postanız yalnızca doğru yazılıp yazılmadığını kontrol etmek için kullanılır.</li>
+          <li><strong>Nerede, ne kadar?</strong> Hiçbir yere gönderilmez ve kaydedilmez; özet yalnızca bu sayfa açıkken ekranınızda durur, sayfayı yenileyince silinir.</li>
+          <li><strong>Kim görür?</strong> Yalnızca siz. Özeti istediğiniz an "Özeti temizle" ile silebilirsiniz.</li>
+        </ul>
+      </section>
       <!-- DEĞİŞİKLİK 10: name, required ve autocomplete eklendi; yönerge placeholder'dan label'a taşındı -->
-      <form class="form">
+      <!-- Ödev 6 (b): Hata özeti kutusu; hata yokken gizli -->
+      <div class="hata-ozeti" id="hata-ozeti" tabindex="-1" hidden>
+        <h3>Formda düzeltilmesi gereken yerler var</h3>
+        <ul id="hata-listesi"></ul>
+      </div>
+      <form class="form" id="iletisim-formu" novalidate>
         <label for="ad">Ad Soyad</label>
-        <input type="text" id="ad" name="ad" autocomplete="name" required>
+        <input type="text" id="ad" name="ad" autocomplete="name" required maxlength="60">
         <label for="eposta">E-posta</label>
         <input type="email" id="eposta" name="eposta" autocomplete="email" required>
         <label for="konu">Konu</label>
-        <select id="konu" name="konu">
-          <option>Araştırma iş birliği</option>
-          <option>Ders çalışmaları</option>
-          <option>Diğer</option>
+        <select id="konu" name="konu" required>
+          <option value="">Bir konu seçin</option>
+          <option value="arastirma">Araştırma iş birliği</option>
+          <option value="ders">Ders çalışmaları</option>
+          <option value="diger">Diğer</option>
         </select>
-        <label for="mesaj">Mesaj <span class="ipucu">(en az birkaç cümle)</span></label>
-        <textarea id="mesaj" name="mesaj" rows="5" required></textarea>
+        <label for="mesaj">Mesaj <span class="ipucu">(en az 10 karakter)</span></label>
+        <textarea id="mesaj" name="mesaj" rows="5" required maxlength="500"></textarea>
+        <div class="onay">
+          <input type="checkbox" id="onay" name="onay">
+          <label for="onay">"Formu doldurmadan önce" bölümünü okudum ve onaylıyorum.</label>
+        </div>
         <button type="submit">Gönder</button>
+        <p class="basari" id="basari" role="status"></p>
       </form>
+      <!-- Ödev 6 güvenlik düzeltmesi: Kalıcı kayıt yerine yalnızca bu sayfa açıkken görünen özet -->
+      <div class="ozet" id="ozet-alani" hidden>
+        <h3>Bu oturumdaki mesaj özetiniz</h3>
+        <ol id="ozet-listesi"></ol>
+        <button type="button" id="ozet-temizle">Özeti temizle</button>
+      </div>
     </section>
 
     </main>
 
     <footer>Zeynep Yağmur Saklı · 2026 · <a href="https://github.com/yagmursakli/gep1316-portfolyo">GitHub deposu</a></footer>
   </div>
+  <script src="script.js"></script>
 </body>
 </html>
